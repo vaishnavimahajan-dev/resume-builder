@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 20px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        small {
+            color: #555;
+            display: block;
+            margin-top: 4px;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 10px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Create Resume</h1>
+
+<form th:action="@{/resume/save}" th:object="${resume}" method="post">
+
+    <!-- BASIC DETAILS -->
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required>
+
+    <label>Mobile</label>
+    <input type="text" th:field="*{mobile}" placeholder="+91 9XXXXXXXXX">
+
+    <label>Address</label>
+    <input type="text" th:field="*{address}" placeholder="City, State">
+
+    <label>LinkedIn</label>
+    <input type="text" th:field="*{linkedin}" placeholder="https://linkedin.com/in/username">
+
+    <label>GitHub</label>
+    <input type="text" th:field="*{github}" placeholder="https://github.com/username">
+
+    <!-- SUMMARY -->
+    <label>Profile Summary</label>
+    <textarea th:field="*{summary}" rows="6"
+              placeholder="Write your summary here.
+Use <br> wherever you want a new line."></textarea>
+    <small>👉 Use <b>&lt;br&gt;</b> to break lines in the resume.</small>
+
+    <!-- EDUCATION -->
+    <label>Education</label>
+    <textarea th:field="*{education}" rows="5"
+              placeholder="ABC College of Engineering – BCA (CGPA 9.0) | 2022–2025<br>
+XYZ Junior College – 12th (85%) | 2020–2022"></textarea>
+    <small>👉 Add <b>&lt;br&gt;</b> to move each education to a new line.</small>
+
+    <!-- TECHNICAL SKILLS -->
+    <label>Technical Skills</label>
+    <textarea th:field="*{skills}" rows="5"
+              placeholder="Programming Languages: Java, HTML, CSS<br>
+Frameworks: Spring Boot<br>
+Databases: MySQL"></textarea>
+    <small>👉 Use <b>&lt;br&gt;</b> to separate Programming, Frameworks, Databases.</small>
+
+    <!-- EXPERIENCE -->
+    <label>Professional Experience</label>
+    <textarea th:field="*{experience}" rows="6"
+              placeholder="Tech Solutions Pvt Ltd<br>
+Java Developer Intern | May 2024 – June 2024<br>
+• Assisted in REST API development<br>
+• Improved database performance"></textarea>
+    <small>👉 Use <b>&lt;br&gt;</b> for company, role, duration, and points.</small>
+
+    <!-- ACHIEVEMENTS -->
+    <label>Achievements</label>
+    <textarea th:field="*{achievements}" rows="4"
+              placeholder="Finalist – National Coding Contest<br>
+Solved 50+ DSA problems"></textarea>
+    <small>👉 Use <b>&lt;br&gt;</b> to list achievements on new lines.</small>
+
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

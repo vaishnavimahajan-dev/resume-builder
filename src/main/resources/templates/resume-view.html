@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resume</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            width: 794px;   /* A4 width */
+            margin: auto;
+            padding: 40px;
+            background: white;
+            color: black;
+        }
+        h1 { text-align: center; margin-bottom: 5px; }
+        .contact {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .contact a { color: blue; text-decoration: none; }
+        h2 {
+            border-bottom: 1px solid black;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+        p { font-size: 15px; }
+        .section { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${resume.name}"></h1>
+
+<div class="contact">
+    <span th:text="${resume.address}"></span> |
+    <span th:text="${resume.email}"></span> |
+    <a th:href="${resume.linkedin}" th:text="${resume.linkedin}"></a> |
+    <span th:text="${resume.mobile}"></span><br/>
+    <a th:href="${resume.github}" th:text="${resume.github}"></a>
+</div>
+
+<h2>PROFILE SUMMARY</h2>
+<p th:text="${resume.summary}"></p>
+
+<h2>EDUCATION</h2>
+<p th:utext="${#strings.replace(resume.education, '\n', '<br/>')}"></p>
+
+<h2>TECHNICAL SKILLS</h2>
+<p th:utext="${#strings.replace(resume.skills, '\n', '<br/>')}"></p>
+
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<p th:utext="${#strings.replace(resume.experience, '\n', '<br/>')}"></p>
+
+<h2>ACHIEVEMENTS</h2>
+<p th:utext="${#strings.replace(resume.achievements, '\n', '<br/>')}"></p>
+
+<div style="text-align:center; margin-top:20px;">
+    <a th:href="@{/resume/download/{id}(id=${resume.id})}"
+       target="_blank"
+       style="text-decoration:none; font-weight:bold;">
+        ⬇ Download PDF
+    </a>
+
+</div>
+
+</body>
+</html>

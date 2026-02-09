@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resume</title>
+</head>
+<body>
+
+<h1 th:text="${resume.name}">Name</h1>
+
+<p>Email: <span th:text="${resume.email}">email</span></p>
+<p>Phone: <span th:text="${resume.phone}">phone</span></p>
+<p>GitHub: <span th:text="${resume.github}">github</span></p>
+
+</body>
+</html>
